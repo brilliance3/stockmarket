@@ -22,6 +22,10 @@ class AnalysisResponse(BaseModel):
     analysis: Dict[str, Any]
     eda: Dict[str, Any]
     forecast: Dict[str, ForecastPeriod]
+    report: Dict[str, Any]
+    market_data: Optional[Dict[str, Any]] = None
+    reconciliation: Optional[Dict[str, Any]] = None
+    indicators: Optional[Dict[str, Any]] = None
     charts: Dict[str, Optional[str]]
     reconstructed_points: List[Dict[str, Any]]
     insight_details: List[str]

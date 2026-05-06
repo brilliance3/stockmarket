@@ -6,3 +6,5 @@ frontend/.env
 sample_response.json
 __pycache__/
 *.pyc
+backend/.env
+sample_chart.png

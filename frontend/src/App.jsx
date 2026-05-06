@@ -3,7 +3,9 @@ import ForecastChart from "./components/ForecastChart";
 import EdaPanel from "./components/EdaPanel";
 import ImageUploader from "./components/ImageUploader";
 import InsightPanel from "./components/InsightPanel";
+import MarketReconciliationPanel from "./components/MarketReconciliationPanel";
 import ReconstructedChart from "./components/ReconstructedChart";
+import ReportPanel from "./components/ReportPanel";
 import { useAnalysisStore } from "./store/useAnalysisStore";
 
 function ResultSummary({ result }) {
@@ -70,7 +72,7 @@ export default function App() {
         <ImageUploader onFileSelect={setFile} />
         <input
           className="text-input"
-          placeholder="종목명 (선택)"
+          placeholder="종목 티커 입력 (예: AAPL, MSFT, 005930.KS)"
           value={symbol}
           onChange={(e) => setSymbol(e.target.value)}
         />
@@ -88,6 +90,11 @@ export default function App() {
       )}
 
       <ResultSummary result={result} />
+      <MarketReconciliationPanel
+        marketData={result?.market_data}
+        reconciliation={result?.reconciliation}
+        indicators={result?.indicators}
+      />
       <EdaPanel eda={result?.eda} />
       <ReconstructedChart points={result?.reconstructed_points} />
       <ForecastChart points={result?.reconstructed_points} forecast={result?.forecast} />
@@ -97,6 +104,7 @@ export default function App() {
         details={result?.insight_details}
         disclaimer={result?.disclaimer}
       />
+      <ReportPanel report={result?.report} symbol={result?.symbol} />
     </main>
   );
 }

@@ -8,3 +8,5 @@ pillow
 scikit-learn
 matplotlib
 plotly
+httpx
+python-dotenv

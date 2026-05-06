@@ -27,8 +27,17 @@ cd backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+# 선택: Alpha Vantage 연동 사용 시
+cp .env.example .env
+# .env 파일에 ALPHA_VANTAGE_API_KEY 입력
 uvicorn app.main:app --reload --port 8000
 ```
+
+환경변수 파일 위치:
+
+- 백엔드: `backend/.env` (`ALPHA_VANTAGE_API_KEY`)
+- 프론트: `frontend/.env` (`VITE_API_BASE_URL`, 필요 시)
+- 샘플: 루트 `.env.example`, `backend/.env.example`, `frontend/.env.example`
 
 ### 2) Frontend 실행
 
@@ -68,11 +77,20 @@ vercel --prod
 
 ## API
 
+- `GET /api/health`
+
+- `GET /api/market-data/{symbol}?outputsize=compact`
+  - Alpha Vantage 일봉 OHLCV 표준화 데이터 반환
+
+- `GET /api/indicators/{symbol}?outputsize=compact`
+  - SMA/RSI/MACD/BBANDS 요약 지표 반환
+
 - `POST /api/analyze`
   - `image`: 파일(필수)
   - `symbol`: 종목명(선택)
   - `mode`: `basic|advanced`
   - `save_result`: `true|false`
+  - 응답에 `market_data`, `reconciliation`, `indicators`, `report.markdown` 포함
 
 ## 다음 고도화 추천
 
