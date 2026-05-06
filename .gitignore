@@ -1,0 +1,6 @@
+node_modules/
+backend/.venv/
+frontend/dist/
+frontend/.env
+.DS_Store
+sample_response.json
