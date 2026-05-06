@@ -106,6 +106,40 @@ export default async function handler(req) {
         overall_confidence: 0.66,
         generated_at: new Date().toISOString(),
       },
+      eda: {
+        descriptive_stats: {
+          mean: currentPrice,
+          median: currentPrice,
+          std: 4.2,
+          min: Math.min(...points.map((p) => p.price)),
+          max: Math.max(...points.map((p) => p.price)),
+          q1: currentPrice * 0.95,
+          q3: currentPrice * 1.05,
+          iqr: currentPrice * 0.1,
+        },
+        return_distribution: {
+          daily_mean: 0.0012,
+          daily_std: 0.013,
+          skewness: 0.08,
+          kurtosis: -0.31,
+          positive_days_ratio: 0.54,
+          negative_days_ratio: 0.46,
+        },
+        risk_metrics: {
+          max_drawdown: -0.12,
+          rolling_volatility_20d: 0.015,
+          outlier_count_iqr: 2,
+        },
+        phase_analysis: [
+          { phase: "phase_1", return_pct: 2.1 },
+          { phase: "phase_2", return_pct: -0.8 },
+          { phase: "phase_3", return_pct: 3.4 },
+        ],
+        eda_summary: [
+          "Vercel 데모 EDA 지표입니다.",
+          "실제 OpenCV/OCR 기반 정밀 EDA는 Python 백엔드 연결 시 사용됩니다.",
+        ],
+      },
       forecast,
       charts: {
         reconstructed_chart_url: null,

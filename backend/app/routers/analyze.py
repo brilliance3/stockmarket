@@ -7,6 +7,7 @@ from app.models.schemas import AnalysisResponse
 from app.services.analysis_engine import analyze_price_series
 from app.services.chart_detector import detect_chart_region
 from app.services.data_extractor import extract_price_series
+from app.services.eda_engine import run_eda
 from app.services.forecast_engine import run_forecast
 from app.services.image_preprocessor import assess_image_quality, read_image_bytes
 from app.utils.confidence_utils import overall_confidence
@@ -39,6 +40,7 @@ async def analyze_chart(
 
     points_df = extraction.points
     analysis = analyze_price_series(points_df)
+    eda = run_eda(points_df)
     current_price = float(points_df["price"].iloc[-1])
 
     forecast = run_forecast(
@@ -92,6 +94,7 @@ async def analyze_chart(
             "overall_confidence": total_conf,
             "generated_at": datetime.utcnow().isoformat() + "Z",
         },
+        eda=eda,
         forecast={
             k: {
                 "base_price": v.base_price,

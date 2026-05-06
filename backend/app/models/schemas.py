@@ -20,6 +20,7 @@ class AnalysisResponse(BaseModel):
     current_price: float
     extraction: Dict[str, Any]
     analysis: Dict[str, Any]
+    eda: Dict[str, Any]
     forecast: Dict[str, ForecastPeriod]
     charts: Dict[str, Optional[str]]
     reconstructed_points: List[Dict[str, Any]]

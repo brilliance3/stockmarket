@@ -1,5 +1,6 @@
 import { analyzeChart } from "./api/analysisApi";
 import ForecastChart from "./components/ForecastChart";
+import EdaPanel from "./components/EdaPanel";
 import ImageUploader from "./components/ImageUploader";
 import InsightPanel from "./components/InsightPanel";
 import ReconstructedChart from "./components/ReconstructedChart";
@@ -87,6 +88,7 @@ export default function App() {
       )}
 
       <ResultSummary result={result} />
+      <EdaPanel eda={result?.eda} />
       <ReconstructedChart points={result?.reconstructed_points} />
       <ForecastChart points={result?.reconstructed_points} forecast={result?.forecast} />
       <InsightPanel
